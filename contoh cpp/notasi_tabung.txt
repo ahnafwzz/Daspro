@@ -1,0 +1,64 @@
+//judul : hitung volume (tabung1)
+
+
+//kamus
+t,r <-- integer
+phi <-- float
+volume <--- real
+
+//diskripsi
+phi = 3.14
+input t,r
+volume <- phi*r*r*t
+
+
+
+//judul: hitung volume dengan memecah fungsi input dan output (tabung2)
+
+
+//kamus
+t,r <-- integer
+phi <-- float
+volume <--- real
+
+inputkomponen()
+	 input t, r
+
+voltabung()
+	vol <-- phi * r * r * t
+	output vol
+
+
+
+//diskripsi
+inputkomponen()
+voltabung()
+
+
+
+//judul : hitung volume dengan memecah fungsi input dan output dengan parameter (tabung3)
+
+//kamus
+t,r <-- integer
+volume <--- real
+inputkomponen()
+	input t,r
+
+
+voltabung(a,b,c) <-- float
+	phi <-- float
+	phi = 3.14
+	volume <-- real
+	volume <-- phi*r*r*t
+  return volume
+
+
+//diskripsi
+inputkomponen()
+volume = volbal(r,t)
+
+output volume
+
+
+
+

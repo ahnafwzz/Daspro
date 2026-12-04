@@ -1,0 +1,102 @@
+Judul : PembuatanSIM
+{ Program ini digunakan untuk menyimpan dan menampilkan data SIM, dengan nomor SIM acak. }
+Kamus : 
+    tipeSIM : string
+    noSIM : string
+    nama : string
+    tempatLahir : string
+    tanggalLahir : string
+    golonganDarah : string
+    jenisKelamin : string
+    alamat : string
+    pekerjaan : string
+    namaPolda : string
+
+Deskripsi :
+// Struktur untuk menyimpan data SIM
+struct SIM {
+    string tipeSIM          // Tipe SIM (A, B, C, dll)
+    string noSIM            // Nomor SIM (xxxx-xxxx-xxxxxx)
+    string nama             // Nama pemilik SIM
+    string tempatLahir      // Tempat Lahir
+    string tanggalLahir     // Tanggal Lahir (format: DD-MM-YYYY)
+    string golonganDarah    // Golongan darah (A, B, AB, O)
+    string jenisKelamin     // Jenis kelamin (Laki-laki/Perempuan)
+    string alamat           // Alamat pemilik SIM
+    string pekerjaan        // Pekerjaan pemilik SIM
+    string namaPolda        // Nama Polda yang menerbitkan SIM
+}  
+
+// Fungsi untuk menghasilkan nomor SIM acak
+string generateNoSIM() {
+    string noSIM = ""  
+    for (int i = 0   i < 4   ++i) {
+        noSIM += to_string(rand() % 10)    // Angka acak antara 0 dan 9 (4 angka)
+    }
+    noSIM += "-"  
+    for (int i = 0   i < 4   ++i) {
+        noSIM += to_string(rand() % 10)    // Angka acak antara 0 dan 9 (4 angka)
+    }
+    noSIM += "-"  
+    for (int i = 0   i < 6   ++i) {
+        noSIM += to_string(rand() % 10)    // Angka acak antara 0 dan 9 (6 angka)
+    }
+    return noSIM  
+}
+
+// Fungsi untuk input data SIM
+void inputSIMData(SIM &sim) {
+    output    "Masukkan Tipe SIM (A, B, C, dll): "  
+    input    sim.tipeSIM  
+    sim.noSIM = generateNoSIM()    // Menghasilkan nomor SIM secara acak
+    input.ignore()   // Membersihkan buffer newline
+
+    output    "Masukkan Nama: "  
+    getline(input, sim.nama)  
+    output    "Masukkan Tempat Lahir: "  
+    getline(input, sim.tempatLahir)  
+    output    "Masukkan Tanggal Lahir (DD-MM-YYYY): "  
+    getline(input, sim.tanggalLahir)  
+    output    "Masukkan Golongan Darah (A, B, AB, O): "  
+    getline(input, sim.golonganDarah)  
+    output    "Masukkan Jenis Kelamin (Pria / Wanita): "  
+    getline(input, sim.jenisKelamin)  
+    output    "Masukkan Alamat: "  
+    getline(input, sim.alamat)  
+    output    "Masukkan Pekerjaan: "  
+    getline(input, sim.pekerjaan)  
+    output    "Masukkan Nama Polda: "  
+    getline(input, sim.namaPolda)  
+}
+
+// Fungsi untuk menampilkan data SIM
+void displaySIMData(const SIM &sim) {
+    output    "\n========== Data Surat Izin Mengemudi ==========\n"  
+    output    "Tipe SIM       : "    sim.tipeSIM        
+    output    "Nomor SIM      : "    sim.noSIM        
+    output    "Nama           : "    sim.nama        
+    output    "Tempat Lahir   : "    sim.tempatLahir        
+    output    "Tanggal Lahir  : "    sim.tanggalLahir        
+    output    "Golongan Darah : "    sim.golonganDarah        
+    output    "Jenis Kelamin  : "    sim.jenisKelamin        
+    output    "Alamat         : "    sim.alamat        
+    output    "Pekerjaan      : "    sim.pekerjaan        
+    output    "Nama Polda     : "    sim.namaPolda        
+}
+
+int main() {
+    srand(time(0))    
+    // untuk menginisialisasi seed generator angka acak berdasarkan waktu saat program dijalankan,
+       hal ini memastikan bahwa nomor SIM yang dihasilkan setiap kali program dijalankan berbeda.
+
+    SIM sim    // Membuat objek SIM
+
+    // Input data SIM
+    inputSIMData(sim)  
+
+    // Menampilkan data SIM
+    displaySIMData(sim)  
+
+        
+}
+

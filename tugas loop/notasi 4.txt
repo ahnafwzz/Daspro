@@ -1,0 +1,15 @@
+//Judul: Mencetak Nama N Kali
+{ Dibaca nama_lengkap yaitu nama lengkap pengguna dan N yaitu jumlah pengulangan }
+{ Nama lengkap dan pengulangan}
+
+//KAMUS
+nama_lengkap : string
+N : integer
+
+//Deskripsi
+input (nama_lengkap)
+input (N)
+for i dari 1 to N do
+ {
+   output (nama_lengkap)
+ }

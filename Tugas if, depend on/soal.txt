@@ -1,0 +1,83 @@
+tugas dan latihan untuk kondisi
+scratch dulu masalahnya kemudian notasikan dulu baru coding 
+
+1. gunakan if
+masukan sebuah bilangan (inputan) silakan dicoba bebas nilai input range -100 < 100
+input xxx
+output berupa keterangan apakah negatif ganji || negatif genap || positif ganjil || positif genap || 0
+dan bagi yang tertantang, outputnya ditambai dengan BILANGAN PRIMA
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2. gunakan depend on
+terdapat sebuah format NIM seperti berikut 111202413452 atau A11202413452 dari NIM : A11.2024.13452
+keterangannya adalah digit awal adalah fakultas, digit ke 2 adalah jenjang dan digit ke 3 adalah program studinya.
+
+nb : 111 atau A11 (pilih salah 1), A / 1 = fasilkom  1 = Sarjana Strata 1, 1 Teknik Informatika
+A11 = fasilkom S1 TI
+A12 = fasilkom S1 SI
+A22 = fasilkom D3 TI
+A14 = fasilkom S1 DKV
+B12 = feb S1 Akuntansi
+E11 = ft S1 Elektro
+D22 = fkm D3 Rekam Medis
+dst__ Cari info nya
+
+jadi inputannya 
+masukkan kode ke 1
+masukkan kode ke 2
+masukkan kode ke 3
+masukkan tahun masukknya :
+output fakultas ??   jenjanng ??       prodi ??            angkatan tahhun ??
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+3. gunakan if (boleh berkombinasi dengan depend on)
+terdapat 2 masukan bilangan 
+bil 1 dan bil 2 
+berikan output yang menyatakan bilangan terbesar diikuti dengan bilangan terkecil
+dikatakan terbesar bila, salah 1nya terbesar dari bilangan lainnya 
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+3a. sama dengan soal nomor 3, namun bilangannya ada 3
+jadi inputannya bil 1, bil 2, bil 3
+berikan output urut dari bilangan terbesar, lebih kecil dan terkecil (atau boleh sebaliknya)
+
+silakan. senin ditunjukkan corat coret desainnya dan notasinya (dan  hasil output codingnya)
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2. gunakan depend on
+terdapat sebuah format NIM seperti berikut 111202413452 atau A11202413452 dari NIM : A11.2024.13452
+keterangannya adalah digit awal adalah fakultas, digit ke 2 adalah jenjang dan digit ke 3 adalah program studinya.
+
+nb : 111 atau A11 (pilih salah 1), A / 1 = fasilkom  1 = Sarjana Strata 1, 1 Teknik Informatika
+A11 = fasilkom S1 TI
+A12 = fasilkom S1 SI
+A14 = fasilkom S1 DKV
+A15 = fasilkom S1 Ilkom
+A16 = fasilkom S1 FTV
+A17 = fasilkom S1 Animasi
+A22 = fasilkom D3 TI
+A24 = fasilkom D3 Broadcasting
+B11 = feb S1 Manajemen
+B12 = feb S1 Akuntansi
+C11 = fib S1 Bahasa Inggris
+C12 = fib S1 Sastra Jepang
+C13 = fib S1 Perhotelan 
+D11 = fkm S1 Kesmas
+D12 = fkm S1 Kesling
+D22 = fkm D3 Rekam Medis
+E11 = ft S1 Elektro
+E12 = ft S1 Industri
+E13 = ft S1 Biomedis
+K11 = fk S1 Kedokteran
+
+
+jadi inputannya 
+masukkan kode ke 1
+masukkan kode ke 2
+masukkan kode ke 3
+masukkan tahun masukknya :
+output fakultas ??   jenjanng ??       prodi ??            angkatan tahhun ??

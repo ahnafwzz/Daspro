@@ -1,0 +1,140 @@
+Judul :
+  {Mendapatkan 5 input kecepatan motor}
+  {Menampilkan urutan kecepatan motor dari yang terkecil ke terbesar}
+
+Kamus :
+  kec1, kec2, kec3, kec4, kec5 : integer
+Deskripsi : 
+// Fungsi untuk mengurutkan kecepatan motor
+void urutKecepatan(int kec1, int kec2, int kec3, int kec4, int kec5) {
+    // Menemukan yang terkecil dan menampilkannya
+    if (kec1 < kec2 && kec1 < kec3 && kec1 < kec4 && kec1 < kec5) {
+        output    kec1    endl  
+        if (kec2 < kec3 && kec2 < kec4 && kec2 < kec5) {
+            output    kec2    endl  
+            output    (kec3 < kec4 ? (kec3 < kec5 ? kec3 : kec5) : (kec4 < kec5 ? kec4 : kec5))    endl  
+            output    (kec3 > kec4 ? (kec3 > kec5 ? kec3 : kec5) : (kec4 > kec5 ? kec4 : kec5))    endl  
+        } else if (kec3 < kec4 && kec3 < kec5) {
+            output    kec3    endl  
+            output    kec2    endl  
+            output    (kec4 < kec5 ? kec4 : kec5)    endl  
+            output    (kec4 > kec5 ? kec4 : kec5)    endl  
+        } else {
+            output    kec4    endl  
+            output    kec2    endl  
+            output    (kec3 < kec5 ? kec3 : kec5)    endl  
+            output    (kec3 > kec5 ? kec3 : kec5)    endl  
+        }
+    } else if (kec2 < kec1 && kec2 < kec3 && kec2 < kec4 && kec2 < kec5) {
+        output    kec2    endl  
+        if (kec1 < kec3 && kec1 < kec4 && kec1 < kec5) {
+            output    kec1    endl  
+            if (kec3 < kec4 && kec3 < kec5) {
+                output    kec3    endl  
+                output    kec4    endl  
+                output    kec5    endl  
+            } else if (kec4 < kec5) {
+                output    kec4    endl  
+                output    kec5    endl  
+            } else {
+                output    kec5    endl  
+                output    kec4    endl  
+            }
+        } else {
+            output    kec3    endl  
+            output    kec2    endl  
+            if (kec1 < kec5) {
+                output    kec1    endl  
+                output    (kec4 < kec5 ? kec4 : kec5)    endl  
+            } else {
+                output    kec5    endl  
+                output    (kec4 < kec1 ? kec4 : kec1)    endl  
+            }
+        }
+    } else if (kec3 < kec1 && kec3 < kec2 && kec3 < kec4 && kec3 < kec5) {
+        output    kec3    endl  
+        if (kec1 < kec2 && kec1 < kec4 && kec1 < kec5) {
+            output    kec1    endl  
+            if (kec2 < kec4 && kec2 < kec5) {
+                output    kec2    endl  
+                output    kec4    endl  
+                output    kec5    endl  
+            } else {
+                output    kec5    endl  
+                output    (kec2 < kec4 ? kec2 : kec4)    endl  
+            }
+        } else {
+            output    kec2    endl  
+            output    kec1    endl  
+            if (kec4 < kec5) {
+                output    kec4    endl  
+                output    kec5    endl  
+            } else {
+                output    kec5    endl  
+                output    kec4    endl  
+            }
+        }
+    } else if (kec4 < kec1 && kec4 < kec2 && kec4 < kec3 && kec4 < kec5) {
+        output    kec4    endl  
+        if (kec1 < kec2 && kec1 < kec3 && kec1 < kec5) {
+            output    kec1    endl  
+            if (kec2 < kec3 && kec2 < kec5) {
+                output    kec2    endl  
+                output    kec3    endl  
+                output    kec5    endl  
+            } else {
+                output    kec5    endl  
+                output    (kec2 < kec3 ? kec2 : kec3)    endl  
+            }
+        } else {
+            output    kec2    endl  
+            output    kec1    endl  
+            if (kec3 < kec5) {
+                output    kec3    endl  
+                output    kec5    endl  
+            } else {
+                output    kec5    endl  
+                output    kec3    endl  
+            }
+        }
+    } else {
+        output    kec5    endl  
+        if (kec1 < kec2 && kec1 < kec3 && kec1 < kec4) {
+            output    kec1    endl  
+            if (kec2 < kec3 && kec2 < kec4) {
+                output    kec2    endl  
+                output    kec3    endl  
+                output    kec4    endl  
+            } else {
+                output    kec4    endl  
+                output    (kec2 < kec3 ? kec2 : kec3)    endl  
+            }
+        } else {
+            output    kec3    endl  
+            output    kec2    endl  
+            output    (kec1 < kec4 ? (kec1 < kec5 ? kec1 : kec5) : (kec4 < kec5 ? kec4 : kec5))    endl   // Ketiga
+            output    (kec1 > kec4 ? (kec1 > kec5 ? kec1 : kec5) : (kec4 > kec5 ? kec4 : kec5))    endl   // Terbesar
+        }
+    }
+}
+
+int main() {
+    int kec1, kec2, kec3, kec4, kec5  
+
+    // Input kecepatan motor
+    output    "Masukkan kecepatan motor 1: "  
+          kec1  
+    output    "Masukkan kecepatan motor 2: "  
+          kec2  
+    output    "Masukkan kecepatan motor 3: "  
+          kec3  
+    output    "Masukkan kecepatan motor 4: "  
+          kec4  
+    output    "Masukkan kecepatan motor 5: "  
+          kec5  
+
+    // Menampilkan hasil
+    output    "Urutan kecepatan motor dari terlambat ke tercepat:"    endl  
+    urutKecepatan(kec1, kec2, kec3, kec4, kec5)  
+
+}

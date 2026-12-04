@@ -1,0 +1,181 @@
+
+
+// Judul: Warmindo - Program Pemesanan Makanan, Minuman, dan Cemilan
+	  Serta menu untuk pembayaran yang berisi total harga pesanan, pajak otomatis 10%, uang yang dibayar serta kembalian
+#include <iostream>
+using namespace std 
+
+// Kamus:
+   - makanan[]: Daftar makanan yang tersedia di menu.
+   - minuman[]: Daftar minuman yang tersedia di menu.
+   - cemilan[]: Daftar cemilan yang tersedia di menu.
+   - hargaMakanan[]: Daftar harga untuk masing-masing makanan.
+   - hargaMinuman[]: Daftar harga untuk masing-masing minuman.
+   - hargaCemilan[]: Daftar harga untuk masing-masing cemilan.
+   - MAX: Batas maksimum jumlah pesanan dalam stack.
+   - Stack: Struktur data untuk menyimpan pesanan menggunakan stack.
+   - pesanan: Objek stack untuk menyimpan pesanan.
+   - pilihanKategori: Menyimpan pilihan kategori menu (Makanan, Minuman, Cemilan).
+   - pilihanMenu: Menyimpan pilihan menu dalam kategori yang dipilih.
+   - jumlah: Menyimpan jumlah item yang dipesan.
+   - totalHarga: Total harga dari pesanan yang sudah ditambahkan.
+   - pajak: Nilai pajak yang dihitung berdasarkan totalHarga.
+   - hargaAkhir: Total harga setelah ditambahkan pajak.
+
+// Deskripsi:
+   Program ini adalah simulasi dari sebuah aplikasi pemesanan makanan, minuman, dan cemilan di sebuah Warmindo. 
+   Pengguna dapat memilih makanan, minuman, dan cemilan yang ingin dipesan.
+   Serta dapat menghitung total harga, pajak, dan melakukan pembayaran.
+   Sistem menggunakan struktur data stack untuk menyimpan pesanan sementara.
+
+// Menyimpan pesanan dengan struktur stack
+#define MAX 10
+struct Stack {
+    string items[MAX] 
+    int top = -1 
+
+    void push(string item) {
+        if (top >= (MAX - 1)) {
+            output    "Stack penuh, tidak bisa menambahkan pesanan!"       
+        } else {
+            items[++top] = item 
+        }
+    }
+
+    string pop() {
+        if (top == -1) {
+            return "Stack kosong!" 
+        } else {
+            return items[top--] 
+        }
+    }
+
+    bool isEmpty() {
+        return (top == -1) 
+    }
+} 
+
+// Fungsi untuk menampilkan menu berdasarkan kategori
+void tampilkanMenu(int kategori) {
+    if (kategori == 1) {  // Makanan
+        output    "\n----- Menu Makanan -----\n" 
+        for (int i = 0  i < 4  i++) {
+            output    i + 1    ". "    makanan[i]    " Rp "    hargaMakanan[i]       
+        }
+    } else if (kategori == 2) {  // Minuman
+        output    "\n----- Menu Minuman -----\n" 
+        for (int i = 0  i < 4  i++) {
+            output    i + 1    ". "    minuman[i]    " Rp "    hargaMinuman[i]       
+        }
+    } else if (kategori == 3) {  // Cemilan
+        output    "\n----- Menu Cemilan -----\n" 
+        for (int i = 0  i < 3  i++) {
+            output    i + 1    ". "    cemilan[i]    " Rp "    hargaCemilan[i]       
+        }
+    }
+}
+
+// Fungsi untuk menghitung harga total
+int hitungHarga(int kategori, int pilihan, int jumlah) {
+    if (kategori == 1) {
+        return hargaMakanan[pilihan - 1] * jumlah 
+    } else if (kategori == 2) {
+        return hargaMinuman[pilihan - 1] * jumlah 
+    } else if (kategori == 3) {
+        return hargaCemilan[pilihan - 1] * jumlah 
+    }
+    return 0 
+}
+
+// Fungsi untuk menghitung pajak
+double hitungPajak(double total) {
+    return total * 0.10  // Pajak 10%
+}
+
+int main() {
+    Stack pesanan 
+    int pilihanKategori, pilihanMenu, jumlah 
+    double totalHarga = 0 
+    double pajak = 0, hargaAkhir = 0 
+
+    while (true) {
+        output    "\n----- Warmindo -----\n" 
+        output    "1. Tampilkan Menu\n" 
+        output    "2. Bayar Pesanan\n" 
+        output    "Pilih menu: "  
+        input    pilihanKategori 
+
+        output       
+
+        if (pilihanKategori == 1) {
+            output    "Pilih kategori menu\n" 
+            output    "1. Makanan\n" 
+            output    "2. Minuman\n" 
+            output    "3. Cemilan\n" 
+            output    "Pilih kategori: " 
+            input    pilihanKategori 
+
+            bool selesai = false 
+            while (!selesai) {
+                tampilkanMenu(pilihanKategori) 
+
+                output    "0. Selesai\n" 
+                output    "Pilih menu yang ingin dipesan : " 
+                input    pilihanMenu 
+
+                if (pilihanMenu == 0) {
+                    selesai = true   // Keluar dari loop jika memilih 0 (selesai memesan)
+                } else if ((pilihanKategori == 1 && pilihanMenu >= 1 && pilihanMenu <= 4) || 
+                           (pilihanKategori == 2 && pilihanMenu >= 1 && pilihanMenu <= 4) || 
+                           (pilihanKategori == 3 && pilihanMenu >= 1 && pilihanMenu <= 3)) {
+                    output    "Masukkan jumlah: " 
+                    input    jumlah 
+                    // Hitung harga dan tambahkan ke totalHarga
+                    totalHarga += hitungHarga(pilihanKategori, pilihanMenu, jumlah) 
+                    string menu = "" 
+                    if (pilihanKategori == 1) menu = makanan[pilihanMenu - 1] 
+                    else if (pilihanKategori == 2) menu = minuman[pilihanMenu - 1] 
+                    else if (pilihanKategori == 3) menu = cemilan[pilihanMenu - 1] 
+
+                    pesanan.push(menu + " x" + to_string(jumlah)) 
+                } else {
+                    output    "Pilihan tidak valid! Silakan coba lagi.\n" 
+                }
+            }
+        } else if (pilihanKategori == 2) {
+            // Menampilkan pesanan
+            output    "\n=========================Daftar Pesanan=========================\n"       
+            
+            int i = 1 
+            while (!pesanan.isEmpty()) {
+                output    i++    ". "    pesanan.pop()       
+            }
+          
+            output    "\nTotal harga: Rp "    totalHarga       
+
+            // Menghitung pajak
+            pajak = hitungPajak(totalHarga) 
+            hargaAkhir = totalHarga + pajak 
+
+            output    "Pajak: Rp "    pajak       
+            output    "Total akhir setelah pajak: Rp "    hargaAkhir       
+
+            output    "\nMasukkan jumlah uang untuk bayar: Rp " 
+            double bayar 
+            input    bayar 
+
+            if (bayar >= hargaAkhir) {
+                output    "Kembalian: Rp "    bayar - hargaAkhir       
+                output    "Terima kasih telah datang, semoga puas dengan pelayanan kami!"       
+                output    "================================================================="       
+                break  // Keluar dari program setelah pembayaran selesai
+            } else {
+                output    "Uang tidak cukup, silakan coba lagi!"       
+            }
+        } else {
+            output    "Pilihan tidak valid! Silakan coba lagi."       
+        }
+    }
+
+    return 0 
+}

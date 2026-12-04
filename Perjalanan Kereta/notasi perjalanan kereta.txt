@@ -1,0 +1,85 @@
+terdapat jadwal kereta tujuan 
+jakarta pasar senen - semarang poncol
+
+pada ticket tertera
+berangkat jam 14:34:13
+sampai tujuan  23:17:31
+
+pada kenyataannya 
+berangkat pukul 14:42:38
+sampai pukul 23:03:49
+
+pertanyaannya :
+berapa lama perjalan real
+berapa lama perjalanan nyata
+berapa selisih waktu
+
+>Data
+
+Waktu sesuai tiket:
+Berangkat: 14:34:13
+Sampai: 23:17:31
+
+Waktu kenyataan:
+Berangkat: 14:42:38
+Sampai: 23:03:49
+
+>Menghitung Lama Perjalanan
+
+Lama perjalanan sesuai tiket:
+Waktu: 23:17:31 - 14:34:13
+Lama: 8 jam 43 menit 18 detik
+
+Lama perjalanan kenyataan:
+Waktu: 23:03:49 - 14:42:38
+Lama: 8 jam 21 menit 11 detik
+
+Selisih waktu:
+Selisih antara lama perjalanan tiket dan kenyataan:
+8 jam 43 menit 18 detik - 8 jam 21 menit 11 detik
+Selisih: 22 menit 7 detik
+
+>Hasil
+Lama perjalanan sesuai tiket: 8 jam 43 menit 18 detik
+Lama perjalanan kenyataan: 8 jam 21 menit 11 detik
+Selisih waktu: 22 menit 7 detik
+
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Judul
+Program Perhitungan Lama Perjalanan Kereta
+
+Deskripsi Variabel
+jadwalBerangkat ← 14:34:13
+
+jamKeberangkatanTiket ← 14 (integer)
+menitKeberangkatanTiket ← 34 (integer)
+detikKeberangkatanTiket ← 13 (integer)
+totalDetikBerangkat ← (jamKeberangkatanTiket * 3600) + (menitKeberangkatanTiket * 60) + detikKeberangkatanTiket (integer)
+jadwalSampai ← 23:17:31
+
+jamKedatanganTiket ← 23 (integer)
+menitKedatanganTiket ← 17 (integer)
+detikKedatanganTiket ← 31 (integer)
+totalDetikSampai ← (jamKedatanganTiket * 3600) + (menitKedatanganTiket * 60) + detikKedatanganTiket (integer)
+realBerangkat ← 14:42:38
+
+jamKeberangkatanNyata ← 14 (integer)
+menitKeberangkatanNyata ← 42 (integer)
+detikKeberangkatanNyata ← 38 (integer)
+totalDetikRealBerangkat ← (jamKeberangkatanNyata * 3600) + (menitKeberangkatanNyata * 60) + detikKeberangkatanNyata (integer)
+realSampai ← 23:03:49
+
+jamKedatanganNyata ← 23 (integer)
+menitKedatanganNyata ← 3 (integer)
+detikKedatanganNyata ← 49 (integer)
+totalDetikRealSampai ← (jamKedatanganNyata * 3600) + (menitKedatanganNyata * 60) + detikKedatanganNyata (integer)
+lamaPerjalananTiket ← totalDetikSampai - totalDetikBerangkat (integer)
+
+lamaPerjalananNyata ← totalDetikRealSampai - totalDetikRealBerangkat (integer)
+
+selisih ← lamaPerjalananTiket - lamaPerjalananNyata (integer)
+
+jamSelisih ← selisih / 3600 (integer)
+menitSelisih ← (selisih % 3600) / 60 (integer)
+detikSelisih ← selisih % 60 (integer)

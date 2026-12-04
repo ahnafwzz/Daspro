@@ -1,0 +1,82 @@
+Judul : PembuatanKTP
+{ Dibaca Nama, Alamat, JenisKelamin, TempatLahir, TanggalLahir, GolonganDarah, Agama, StatusPerkawinan, Pekerjaan, Kewarganegaraan }
+{ menghasilkan KTP dengan NomorKTP otomatis dan masa berlaku seumur hidup }
+
+Kamus :
+  nama, alamat, jenisKelamin, tempatLahir, tanggalLahir, golonganDarah, agama, statusPerkawinan, pekerjaan, kewarganegaraan, noKTP, berlakuHingga : string
+
+Deskripsi : 
+// Struktur untuk menyimpan data KTP
+struct KTP {
+    string nama 
+    string alamat 
+    string jenisKelamin 
+    string tempatLahir 
+    string tanggalLahir 
+    string noKTP 
+    string golonganDarah 
+    string agama 
+    string statusPerkawinan 
+    string pekerjaan 
+    string kewarganegaraan 
+    string berlakuHingga 
+} 
+
+int main() {
+    KTP ktp   // Membuat objek KTP untuk menyimpan data pengguna
+
+    // Input data KTP
+    output   "===== Program Pembuatan KTP =====\n" 
+    output   "Masukkan Nama Lengkap: " 
+    getline(cin, ktp.nama)   // Menggunakan getline agar bisa menerima nama dengan spasi
+    output   "Masukkan Alamat: " 
+    getline(cin, ktp.alamat) 
+    output   "Masukkan Jenis Kelamin (Laki-laki/Perempuan): " 
+    getline(cin, ktp.jenisKelamin) 
+    output   "Masukkan Tempat Lahir: " 
+    getline(cin, ktp.tempatLahir) 
+    output   "Masukkan Tanggal Lahir (dd-mm-yyyy): " 
+    getline(cin, ktp.tanggalLahir) 
+
+    // Golongan darah
+    output   "Masukkan Golongan Darah (A/B/O/AB): " 
+    getline(cin, ktp.golonganDarah) 
+
+    // Agama
+    output   "Masukkan Agama (Islam/Kristen/Katholik/Hindu/Buddha): " 
+    getline(cin, ktp.agama) 
+
+    // Status perkawinan
+    output   "Masukkan Status Perkawinan (Belum Menikah/Menikah): " 
+    getline(cin, ktp.statusPerkawinan) 
+
+    // Pekerjaan
+    output   "Masukkan Pekerjaan: " 
+    getline(cin, ktp.pekerjaan) 
+
+    // Kewarganegaraan
+    output   "Masukkan Kewarganegaraan (WNI/WNA): " 
+    getline(cin, ktp.kewarganegaraan) 
+
+    // Berlaku hingga
+    ktp.berlakuHingga = "Seumur Hidup"   // Menetapkan "Seumur Hidup" sebagai default
+
+    // Membuat nomor KTP secara otomatis (misalnya hanya angka acak untuk contoh ini)
+    ktp.noKTP = to_string(rand() % 100000000000000)   // Menghasilkan nomor acak (16 digit)
+
+    // Menampilkan hasil KTP
+    output   "\n========== Data Kartu Tanda Penduduk ==========\n" 
+    output   "NIK               : "   ktp.noKTP     
+    output   "Nama              : "   ktp.nama     
+    output   "Tempat Lahir      : "   ktp.tempatLahir     
+    output   "Tanggal Lahir     : "   ktp.tanggalLahir     
+    output   "Jenis Kelamin     : "   ktp.jenisKelamin     
+    output   "Golongan Darah    : "   ktp.golonganDarah     
+    output   "Alamat            : "   ktp.alamat     
+    output   "Agama             : "   ktp.agama     
+    output   "Status Perkawinan : "   ktp.statusPerkawinan     
+    output   "Pekerjaan         : "   ktp.pekerjaan     
+    output   "Kewarganegaraan   : "   ktp.kewarganegaraan     
+    output   "Berlaku Hingga    : "   ktp.berlakuHingga     
+
+}

@@ -1,0 +1,100 @@
+Program Penghitungan Volume Kardus
+{ Membaca data kardus yang berisi panjang, lebar, tinggi, fungsi, dan warna }
+{ Menghitung volume setiap kardus dan menampilkan data kardus beserta volume dan luas selimutnya }
+
+KAMUS
+    jumlahKardus → integer
+    kardusArray → array[6] of Kardus
+    panjang → float
+    lebar → float
+    tinggi → float
+    fungsi → string
+    warna → string
+    totalVolume → float
+    totalRusuk → float
+    totalLuasSelimut → float
+    Rata-rataVolume → float
+
+Deskripsi
+
+// Struktur untuk menyimpan data kardus
+struct Kardus {
+    float panjang 
+    float lebar 
+    float tinggi 
+    string fungsi 
+    string warna 
+} 
+
+// Fungsi untuk menghitung volume kardus
+float hitungVolume(Kardus kardus) {
+    return kardus.panjang * kardus.lebar * kardus.tinggi 
+}
+
+// Fungsi untuk menghitung luas selimut kardus
+float hitungLuasSelimut(Kardus kardus) {
+    return 2 * (kardus.panjang * kardus.lebar + kardus.lebar * kardus.tinggi + kardus.tinggi * kardus.panjang) 
+}
+
+// Fungsi untuk menampilkan data kardus
+void tampilkanDataKardus(Kardus kardus, int index) {
+    output    "Kardus ke-"    index    ": "       
+    output    "Panjang: "    (int)kardus.panjang    " cm"       
+    output    "Lebar: "    (int)kardus.lebar    " cm"       
+    output    "Tinggi: "    (int)kardus.tinggi    " cm"       
+    output    "Fungsi: "    kardus.fungsi       
+    output    "Warna: "    kardus.warna       
+    output    "Volume: "    (int)hitungVolume(kardus)    " cm³"       
+    output    "Luas Selimut: "    (int)hitungLuasSelimut(kardus)    " cm²"             
+}
+
+// Fungsi untuk mengisi data kardus
+void isiKardus(Kardus &kardus, float panjang, float lebar, float tinggi, string fungsi, string warna) {
+    kardus.panjang = panjang 
+    kardus.lebar = lebar 
+    kardus.tinggi = tinggi 
+    kardus.fungsi = fungsi 
+    kardus.warna = warna 
+}
+
+int main() {
+    // Menggunakan array untuk menyimpan data kardus
+    Kardus kardusArray[6] 
+
+    // Mengisi data kardus
+    isiKardus(kardusArray[0], 30.0, 20.0, 15.0, "Penyimpanan Buku", "Coklat") 
+    isiKardus(kardusArray[1], 25.0, 15.0, 10.0, "Pengemasan Makanan", "Kuning") 
+    isiKardus(kardusArray[2], 40.0, 30.0, 20.0, "Penyimpanan Mainan", "Biru") 
+    isiKardus(kardusArray[3], 50.0, 40.0, 30.0, "Penyimpanan Pakaian", "Hijau") 
+    isiKardus(kardusArray[4], 20.0, 10.0, 5.0, "Penyimpanan Alat Tulis", "Merah") 
+    isiKardus(kardusArray[5], 35.0, 25.0, 18.0, "Pengemasan Elektronik", "Abu-abu") 
+
+    // Output data kardus
+    output    "Data Kardus dan Volumenya:"       
+    for (int i = 0  i < 6  i++) {
+        tampilkanDataKardus(kardusArray[i], i + 1) 
+    }
+
+    // Menghitung rata-rata volume
+    float totalVolume = 0.0 
+    for (int i = 0  i < 6  i++) {
+        totalVolume += hitungVolume(kardusArray[i]) 
+    }
+    output    "Rata-rata Volume Balok: "    (int)(totalVolume / 6)    " cm³"       
+
+    // Menghitung total rusuk
+    float totalRusuk = 0.0 
+    for (int i = 0  i < 6  i++) {
+        totalRusuk += (4 * (kardusArray[i].panjang + kardusArray[i].lebar + kardusArray[i].tinggi)) 
+    }
+    output    "Total Rusuk: "    (int)totalRusuk    " cm"       
+
+    // Menghitung total luas selimut
+    float totalLuasSelimut = 0.0 
+    for (int i = 0  i < 6  i++) {
+        totalLuasSelimut += hitungLuasSelimut(kardusArray[i]) 
+    }
+    output    "Total Luas Selimut: "    (int)totalLuasSelimut    " cm²"       
+
+    return 0 
+}

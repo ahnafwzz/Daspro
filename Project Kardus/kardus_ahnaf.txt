@@ -1,0 +1,44 @@
+Data 6 Kardus
+Berikut adalah rincian kardus yang digunakan dalam kode:
+
+Kardus 1
+Panjang: 30.0 cm
+Lebar: 20.0 cm
+Tinggi: 15.0 cm
+Fungsi: Penyimpanan Buku
+Warna: Coklat
+
+Kardus 2
+Panjang: 25.0 cm
+Lebar: 15.0 cm
+Tinggi: 10.0 cm
+Fungsi: Pengemasan Makanan
+Warna: Kuning
+
+Kardus 3
+Panjang: 40.0 cm
+Lebar: 30.0 cm
+Tinggi: 20.0 cm
+Fungsi: Penyimpanan Mainan
+Warna: Biru
+
+Kardus 4
+Panjang: 50.0 cm
+Lebar: 40.0 cm
+Tinggi: 30.0 cm
+Fungsi: Penyimpanan Pakaian
+Warna: Hijau
+
+Kardus 5
+Panjang: 20.0 cm
+Lebar: 10.0 cm
+Tinggi: 5.0 cm
+Fungsi: Penyimpanan Alat Tulis
+Warna: Merah
+
+Kardus 6
+Panjang: 35.0 cm
+Lebar: 25.0 cm
+Tinggi: 18.0 cm
+Fungsi: Pengemasan Elektronik
+Warna: Abu-abu

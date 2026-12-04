@@ -1,0 +1,91 @@
+judul : ada bilangan (integer/real)
+	diminta mengururtkan dari terbesar
+	Kec1 lebih dari Kec2 jika Kec1 > Kec2
+
+
+
+
+
+
+
+
+
+Kamus :
+	Kec1, Kec2, Kec3, Kec4, Kec5 <- integer
+Deskripsi :
+	input Kec1
+	input Kec2
+	input Kec3
+	input Kec4
+	input Kec5
+
+	if (Kec1 > Kec2) then
+	  {
+	   if (kec1 < kec3) then
+          {
+            if (kec1 < kec4) then
+              {
+               if (kec1 < kec5) then
+              {
+               output kecpt1
+               if (kec2 < kec3) then
+                 {
+                  if (kec2 < kec4) then
+                    {
+                     if (kec2 < kec5) then
+                       {
+                        output kec2
+                        if (kec3 < kec4) then
+                          {
+                           output kecpt3
+                           if (kec4 < kec5) then
+                             {
+                              output kec4
+                              output kec5
+                              }
+                            else
+                              {
+                               output kec5
+                               output kec4
+                              }
+                          }
+                    }
+                      else
+                       {
+                        output kec5
+                        output kec2
+                        if (kec3 < kec4) then
+                          {
+                           output kec3
+                           output kec4
+                          }
+                        else
+                          {
+                           output kec4
+                           output kec3
+                          }
+                        }
+                       }
+                        else
+                        {
+                         output kec4
+                         if (kec2 < kec5) then
+                          {
+                           output kec2
+                           if (kec3 < kec5) then
+                             {
+                              output kec3
+                              output kec5
+                             }
+                           else
+                             {
+    			      output kec5
+                              output kec3
+                    	     }
+			  }
+                         else
+                          {
+   			   output kec5
+                           output kec2
+                           output kec3
+                          }

@@ -1,0 +1,12 @@
+Judul: Input Nama Lengkap
+{ Dibaca nama_lengkap yaitu nama lengkap pengguna }
+
+KAMUS
+nama_lengkap : string
+
+Deskripsi
+do
+ {
+  input (nama_lengkap)
+  output (“Nama lengkap:”, nama_lengkap)
+ } while (false) // Menghentikan setelah satu input

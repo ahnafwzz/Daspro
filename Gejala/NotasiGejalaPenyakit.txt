@@ -1,0 +1,107 @@
+Judul : DeteksiPenyakit
+{ Dibaca gejala (array integer), yang menunjukkan gejala yang dialami }
+{ Akan dituliskan penyakit yang terdeteksi berdasarkan gejala yang dipilih }
+
+Kamus : 
+gejala : array[1..15] of integer
+T : integer
+
+Deskripsi :
+void deteksiPenyakit(int gejala[]) {
+    // Penyakit berdasarkan kombinasi gejala
+    if (gejala[0] == 1 && gejala[1] == 1 && gejala[2] == 0)
+        output    "Penyakit yang terdeteksi: Flu"      
+    else if (gejala[0] == 1 && gejala[1] == 1 && gejala[2] == 1)
+        output    "Penyakit yang terdeteksi: Covid-19"      
+    else if (gejala[1] == 1 && gejala[2] == 1 && gejala[3] == 0)
+        output    "Penyakit yang terdeteksi: Pilek"      
+    else if (gejala[0] == 0 && gejala[1] == 1 && gejala[2] == 1)
+        output    "Penyakit yang terdeteksi: Demam Berdarah"      
+    else if (gejala[4] == 1 && gejala[5] == 1 && gejala[6] == 1)
+        output    "Penyakit yang terdeteksi: Malaria"      
+    else if (gejala[6] == 1 && gejala[7] == 1 && gejala[8] == 1)
+        output    "Penyakit yang terdeteksi: Asma"      
+    else if (gejala[9] == 1 && gejala[5] == 1)
+        output    "Penyakit yang terdeteksi: Tuberkulosis"      
+    else if (gejala[0] == 1 && gejala[4] == 1)
+        output    "Penyakit yang terdeteksi: Hipertensi"      
+    else if (gejala[3] == 1 && gejala[7] == 1)
+        output    "Penyakit yang terdeteksi: Penyakit Jantung"      
+    else if (gejala[8] == 1 && gejala[9] == 0)
+        output    "Penyakit yang terdeteksi: Kanker"      
+    else if (gejala[0] == 1 && gejala[1] == 1 && gejala[4] == 1)
+        output    "Penyakit yang terdeteksi: Influenza"      
+    else if (gejala[2] == 1 && gejala[5] == 1)
+        output    "Penyakit yang terdeteksi: Meningitis"      
+    else if (gejala[0] == 1 && gejala[6] == 1)
+        output    "Penyakit yang terdeteksi: Pneumonia"      
+    else if (gejala[7] == 1 && gejala[8] == 1 && gejala[9] == 1)
+        output    "Penyakit yang terdeteksi: Stroke"      
+    else if (gejala[4] == 1 && gejala[5] == 1 && gejala[8] == 0)
+        output    "Penyakit yang terdeteksi: Diabetes"      
+    else if (gejala[0] == 0 && gejala[1] == 1 && gejala[9] == 1)
+        output    "Penyakit yang terdeteksi: Hipotiroidisme"      
+    else if (gejala[3] == 1 && gejala[4] == 1 && gejala[9] == 0)
+        output    "Penyakit yang terdeteksi: Migrain"      
+    else if (gejala[2] == 1 && gejala[6] == 1)
+        output    "Penyakit yang terdeteksi: Gastritis"      
+    else if (gejala[9] == 1 && gejala[0] == 1 && gejala[4] == 1)
+        output    "Penyakit yang terdeteksi: Penyakit Ginjal"      
+    else if (gejala[7] == 1 && gejala[5] == 1)
+        output    "Penyakit yang terdeteksi: Serangan Jantung"      
+    else if (gejala[0] == 1 && gejala[4] == 1 && gejala[2] == 1)
+        output    "Penyakit yang terdeteksi: Pneumonia"      
+    else if (gejala[1] == 1 && gejala[2] == 1 && gejala[5] == 1)
+        output    "Penyakit yang terdeteksi: Covid-19 (Gejala Parah)"      
+    else if (gejala[0] == 1 && gejala[3] == 1 && gejala[6] == 1)
+        output    "Penyakit yang terdeteksi: Stroke"      
+    else
+        output    "Gejala yang dimasukkan tidak sesuai dengan database penyakit."      
+}
+
+int main() {
+    // Daftar gejala
+    string gejalaList[15] = {
+        "Demam",
+        "Batuk",
+        "Sesak Napas",
+        "Sakit Kepala",
+        "Nyeri Sendi",
+        "Mual",
+        "Diare",
+        "Denyut Jantung Cepat",
+        "Sakit Perut",
+        "Berat Badan Turun",
+        "Kelelahan",
+        "Sakit Tenggorokan",
+        "Nyeri Dada",
+        "Keringat Dingin",
+        "Pusing"
+    } 
+
+    int gejala[15] = {0}   // Menyimpan status gejala (0 = tidak, 1 = ya)
+
+    output    "Pilih 3 gejala yang Anda alami:"      
+    for (int i = 0  i < 15  i++) {
+        output    i + 1    ". "    gejalaList[i]      
+    }
+
+    // Input 3 gejala dari pengguna
+    int input 
+    int count = 0 
+    while (count < 3) {
+        output    "Masukkan nomor gejala yang Anda alami (1-15): " 
+        cin    input 
+        if (input >= 1 && input <= 15) {
+            gejala[input - 1] = 1   // Menandai gejala yang dipilih
+            count++ 
+        } else {
+            output    "Nomor gejala tidak valid! Silakan coba lagi."      
+        }
+    }
+
+    // Menentukan penyakit berdasarkan kombinasi gejala yang dipilih
+    deteksiPenyakit(gejala) 
+
+    return 0 
+}

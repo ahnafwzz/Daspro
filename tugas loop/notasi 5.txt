@@ -1,0 +1,27 @@
+//Judul: Input Pilihan Y/N
+{ Dibaca pilihan yaitu Y/y untuk input nama lengkap }
+{ Dibaca pilihan yaitu N/n untuk keluar }
+
+//Kamus
+pilihan : char
+nama_lengkap : string
+
+//Deskripsi
+repeat
+ {
+   input (pilihan)
+   if (pilihan = 'Y' OR pilihan = 'y') then
+     {
+       input (nama_lengkap)
+       output (“Nama lengkap:”, nama_lengkap)
+     }
+       else if (pilihan = 'N' OR pilihan = 'n') then
+        {
+          output (“Program diakhiri.”)
+          break
+        }
+   else
+    {
+      output (“Inputan salah.”)
+    }
+ } until (false) // Loop ini akan berhenti saat break dipanggil

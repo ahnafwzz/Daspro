@@ -1,0 +1,37 @@
+Judul : HitungVolumeKardus
+{ Dibaca data kardus: panjang, lebar, tinggi, fungsi, warna }
+{ Harus dihitung dan ditampilkan volume kardus serta informasi kardus: panjang, lebar, tinggi, fungsi, dan warna }
+
+Kamus : 
+jumlahKardus : integer
+kardusArray : array[1..jumlahKardus] of Kardus
+i : integer
+volume : float
+Kardus : record
+    panjang : float
+    lebar : float
+    tinggi : float
+    fungsi : string
+    warna : string
+
+Diskripsi :
+jumlahKardus ← 6
+kardusArray[1] ← {30.0, 20.0, 15.0, "Penyimpanan Buku", "Coklat"}
+kardusArray[2] ← {25.0, 15.0, 10.0, "Pengemasan Makanan", "Kuning"}
+kardusArray[3] ← {40.0, 30.0, 20.0, "Penyimpanan Mainan", "Biru"}
+kardusArray[4] ← {50.0, 40.0, 30.0, "Penyimpanan Pakaian", "Hijau"}
+kardusArray[5] ← {20.0, 10.0, 5.0, "Penyimpanan Alat Tulis", "Merah"}
+kardusArray[6] ← {35.0, 25.0, 18.0, "Pengemasan Elektronik", "Abu-abu"}
+
+output ("Data Kardus dan Volumenya:")
+for i ← 1 to jumlahKardus do
+    volume ← kardusArray[i].panjang * kardusArray[i].lebar * kardusArray[i].tinggi
+    output ("Kardus ke-" + i + ":")
+    output ("Panjang: " + kardusArray[i].panjang + " cm")
+    output ("Lebar: " + kardusArray[i].lebar + " cm")
+    output ("Tinggi: " + kardusArray[i].tinggi + " cm")
+    output ("Fungsi: " + kardusArray[i].fungsi)
+    output ("Warna: " + kardusArray[i].warna)
+    output ("Volume: " + volume + " cm³")
+    output ("")
+SELESAI

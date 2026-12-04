@@ -1,0 +1,22 @@
+lamaPerjalananTiket / 3600 memberikan jumlah jam, karena 1 jam = 3600 detik.
+
+lamaPerjalananTiket %= 3600 memperbarui nilai lamaPerjalananTiket untuk hanya menyimpan sisa detik setelah jam dihitung. 
+Ini berguna untuk menghitung menit selanjutnya.
+
+lamaPerjalananTiket / 60 memberikan jumlah menit dari sisa detik.
+
+lamaPerjalananTiket % 60 memberikan sisa detik setelah menit dihitung.
+
+Misalkan lamaPerjalananTiket bernilai 31398 detik (yang setara dengan 8 jam, 43 menit, dan 18 detik):
+
+jamTiket:
+31398 / 3600 = 8 jam
+
+lamaPerjalananTiket setelah di-update:
+31398 % 3600 = 2398 detik
+
+menitTiket:
+2398 / 60 = 39 menit
+
+detikTiket:
+2398 % 60 = 58 detik

@@ -1,0 +1,29 @@
+Judul : Tumpukan_Deret_Bilangan
+{ Dibaca a (integer), b (integer), dan sum (integer) }
+{ Program ini akan menghitung jumlah b untuk setiap nilai a dari 1 hingga 20 dan menampilkan hasilnya dalam bentuk tumpukan deret bilangan. }
+
+Kamus : 
+a, b, sum : integer
+
+Deskripsi : 
+main ()
+{
+    a = 1 
+    do
+    {
+        sum = 0 
+        b = 21 - a 
+        do
+        {
+            output    b    " " 
+            sum = sum + b 
+            b = b - 1 
+        } while (b > 0) 
+
+    output    " = "    sum 
+     
+    a = a + 1 
+    }
+    while (a < 21) 
+
+}

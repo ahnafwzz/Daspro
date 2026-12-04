@@ -1,0 +1,57 @@
+//judul : hitung volume (balok1)
+
+
+//kamus
+p,l,t <--integer
+volume <--- real
+
+//diskripsi
+input p,l,t
+volume <- p*l*t
+
+
+//judul: hitung volume dengan memecah fungsi input dan output (balok2)
+
+
+//kamus
+p,l,t <-- integer
+vol <-- real
+inputkomponen()
+	 input p,l,t
+
+volbal()
+	vol <-- p * l * t
+	output vol
+
+
+
+//diskripsi
+inputkomponen()
+volbal()
+
+
+
+//judul : hitung volume dengan memecah fungsi input dan output dengan parameter (balok3)
+
+//kamus
+p,l,t <-- integer
+vol <-- integer
+inputkomponen()
+	input p,l,t
+
+
+volbal(a,b,c) <-- integer
+	volume <-- real
+	volume <-- a*b*c
+  return volume
+
+
+//diskripsi
+inputkomponen()
+volume = volbal(p,l,t)
+
+output volume
+
+
+
+

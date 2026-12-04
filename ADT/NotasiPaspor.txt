@@ -1,0 +1,114 @@
+Judul : Paspor Indonesia
+{ Dibaca: data paspor Indonesia seperti nama, jenis kelamin, tanggal lahir, tempat lahir, kewarganegaraan, tanggal pembuatan paspor, dan informasi lainnya.}
+{ Menghasilkan paspor dengan nomor paspor yang unik, serta menghitung masa berlaku paspor hingga 10 tahun setelah tanggal pembuatan.}
+
+Kamus : 
+	jenisType, kodeNegara, nomorPaspor, namaLengkap, kelamin, kewarganegaraan,tanggalLahir, tempatLahir, tanggalPembuatan, berlakuHingga, regNo, kantorPenerbit : string
+
+Deskripsi :
+// Struktur untuk data Paspor
+struct Paspor {
+    string jenisType = "P"          // Jenis paspor (otomatis "P")
+    string kodeNegara = "IDN"       // Kode negara (otomatis "IDN")
+    string nomorPaspor              // Nomor Paspor (acak)
+    string namaLengkap              // Nama Lengkap
+    string kelamin                  // Jenis Kelamin
+    string kewarganegaraan          // Kewarganegaraan
+    string tanggalLahir             // Tanggal Lahir
+    string tempatLahir              // Tempat Lahir
+    string tanggalPembuatan         // Tanggal Pembuatan
+    string berlakuHingga            // Berlaku Hingga (10 tahun setelah pembuatan)
+    string regNo                    // Nomor Registrasi (otomatis acak)
+    string kantorPenerbit = "Imigrasi"   // Kantor yang mengeluarkan (otomatis "Imigrasi")
+}  
+
+// Fungsi untuk menghasilkan nomor paspor acak
+string generateNomorPaspor() {
+    string nomorPaspor = "P"  
+    for (int i = 0   i < 8   i++) {
+        nomorPaspor += to_string(rand() % 10)   // Menambahkan angka acak 0-9
+    }
+    return nomorPaspor  
+}
+
+// Fungsi untuk menghasilkan nomor registrasi acak
+string generateRegNo() {
+    string regNo = ""  
+    for (int i = 0   i < 6   i++) {
+        regNo += to_string(rand() % 10)   // Menambahkan angka acak 0-9
+    }
+    return regNo  
+}
+
+// Fungsi untuk menambahkan 10 tahun pada tanggal
+string addYearsToDate(const string& date, int years) {
+    int day, month, year  
+    
+    // Mengambil tanggal, bulan, dan tahun dari input (format DD-MM-YYYY)
+    day = stoi(date.substr(0, 2))  
+    month = stoi(date.substr(3, 2))  
+    year = stoi(date.substr(6, 4))  
+
+    // Menambahkan tahun
+    year += years  
+
+    // Membentuk kembali tanggal dengan format yang benar
+    string newDate = (day < 10 ? "0" : "") + to_string(day) + "-" +
+                     (month < 10 ? "0" : "") + to_string(month) + "-" +
+                     to_string(year)  
+
+    return newDate  
+}
+
+// Fungsi untuk input data paspor
+void inputDataPaspor(Paspor &paspor) {
+    output    "Masukkan Nama Lengkap: "  
+    getline(input, paspor.namaLengkap)  
+    output    "Masukkan Jenis Kelamin (Laki-laki/Perempuan): "  
+    getline(input, paspor.kelamin)  
+    output    "Masukkan Kewarganegaraan: "  
+    getline(input, paspor.kewarganegaraan)  
+    output    "Masukkan Tanggal Lahir (DD-MM-YYYY): "  
+    getline(input, paspor.tanggalLahir)  
+    output    "Masukkan Tempat Lahir: "  
+    getline(input, paspor.tempatLahir)  
+
+    // Input tanggal pembuatan paspor
+    output    "Masukkan Tanggal Pembuatan Paspor (DD-MM-YYYY): "  
+    getline(input, paspor.tanggalPembuatan)  
+
+    // Generate nomor paspor dan nomor registrasi acak
+    paspor.nomorPaspor = generateNomorPaspor()  
+    paspor.regNo = generateRegNo()  
+}
+
+// Fungsi untuk menampilkan data paspor
+void tampilkanDataPaspor(const Paspor &paspor) {
+    output    "\n===== Data Paspor ====="        
+    output    "Jenis Paspor: "    paspor.jenisType        
+    output    "Kode Negara: "    paspor.kodeNegara        
+    output    "Nomor Paspor: "    paspor.nomorPaspor        
+    output    "Nama Lengkap: "    paspor.namaLengkap        
+    output    "Jenis Kelamin: "    paspor.kelamin        
+    output    "Kewarganegaraan: "    paspor.kewarganegaraan        
+    output    "Tanggal Lahir: "    paspor.tanggalLahir        
+    output    "Tempat Lahir: "    paspor.tempatLahir        
+    output    "Tanggal Pembuatan: "    paspor.tanggalPembuatan        
+    output    "Berlaku Hingga: "    paspor.berlakuHingga        
+    output    "Nomor Registrasi: "    paspor.regNo        
+    output    "Kantor Penerbit: "    paspor.kantorPenerbit        
+}
+
+int main() {
+    Paspor paspor  
+
+    // Input data paspor
+    inputDataPaspor(paspor)  
+
+    // Menghitung tanggal berlaku hingga, 10 tahun setelah tanggal pembuatan
+    paspor.berlakuHingga = addYearsToDate(paspor.tanggalPembuatan, 10)  
+
+    // Menampilkan data paspor
+    tampilkanDataPaspor(paspor)  
+ 
+}
